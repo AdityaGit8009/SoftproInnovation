@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import axios from 'axios'
 import React from 'react'
 import { useEffect } from 'react'
@@ -10,7 +11,7 @@ const Product = () => {
 
     const handlefeatch = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/product')
+            const res = await axios.get(`${apiOrigin}/api/product`)
             setData(res.data.data)
             console.log(res);
 
@@ -29,7 +30,7 @@ const Product = () => {
 
      const handleDelete = async(id)=>{
         try{
-            const res = await axios.delete(`http://localhost:5000/api/product/${id}`);
+            const res = await axios.delete(`${apiOrigin}/api/product/${id}`);
             alert(res.data.msg)
             handlefeatch();
         }

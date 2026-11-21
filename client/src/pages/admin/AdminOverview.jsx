@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
@@ -16,11 +17,11 @@ const AdminOverview = () => {
     const fetchStats = async () => {
       try {
         const [prodRes, catRes, orderRes, userRes, compRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/product'),
-          axios.get('http://localhost:5000/api/category'),
-          axios.get('http://localhost:5000/api/order/orders'),
-          axios.get('http://localhost:5000/api/user'),
-          axios.get('http://localhost:5000/api/complaint')
+          axios.get(`${apiOrigin}/api/product`),
+          axios.get(`${apiOrigin}/api/category`),
+          axios.get(`${apiOrigin}/api/order/orders`),
+          axios.get(`${apiOrigin}/api/user`),
+          axios.get(`${apiOrigin}/api/complaint`)
         ])
 
         setStats({

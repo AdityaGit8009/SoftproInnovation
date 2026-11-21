@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
@@ -6,7 +7,7 @@ const Category = () => {
     const [data, setData] = useState([])
     const handlefeatch = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/category')
+            const res = await axios.get(`${apiOrigin}/api/category`)
             console.log(res.data);
             setData(res.data.data)
         }
@@ -23,7 +24,7 @@ const Category = () => {
 
     const handleDelete = async(id)=>{
         try{
-            const res = await axios.delete(`http://localhost:5000/api/category/${id}`);
+            const res = await axios.delete(`${apiOrigin}/api/category/${id}`);
             alert(res.data.msg)
             handlefeatch();
         }

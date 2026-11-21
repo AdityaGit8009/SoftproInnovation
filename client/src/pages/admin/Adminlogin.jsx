@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -54,7 +55,7 @@ const Adminlogin = () => {
     setLoading(true)
     setError('')
     try {
-      const res = await axios.post('http://localhost:5000/api/admin/login', formData)
+      const res = await axios.post(`${apiOrigin}/api/admin/login`, formData)
       if (res.data.msg === 'Login Successfully') {
         localStorage.setItem('token', res.data.token)
         localStorage.setItem('role', 'Admin')

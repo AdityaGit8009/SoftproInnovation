@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import React, { useEffect, useState } from "react"
 import axios from "axios"
 import { useNavigate, useParams } from "react-router-dom"
@@ -43,7 +44,7 @@ const AddProduct = () => {
 
   const fetchCategories = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/category")
+      const res = await axios.get(`${apiOrigin}/api/category`)
       setCategoryList(res.data.data || [])
     } catch (err) {
       console.error("Error fetching categories:", err)
@@ -52,7 +53,7 @@ const AddProduct = () => {
 
   const fetchProductDetails = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/product/details/${id}`)
+      const res = await axios.get(`${apiOrigin}/api/product/details/${id}`)
       const p = res.data.data
       if (p) {
         setData({
@@ -107,12 +108,12 @@ const AddProduct = () => {
 
     try {
       if (isEdit) {
-        await axios.put(`http://localhost:5000/api/product/${id}`, formData, {
+        await axios.put(`${apiOrigin}/api/product/${id}`, formData, {
           headers: { "Content-Type": "multipart/form-data" }
         })
         alert("Product updated successfully")
       } else {
-        await axios.post("http://localhost:5000/api/product", formData, {
+        await axios.post(`${apiOrigin}/api/product`, formData, {
           headers: { "Content-Type": "multipart/form-data" }
         })
         alert("Product added successfully")
