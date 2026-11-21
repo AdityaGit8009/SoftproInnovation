@@ -40,7 +40,11 @@ app.use('/api/', apiLimiter);
 mongoDB();
 
 // Static folder for images
-app.use('/api/', express.static(path.join(__dirname, 'uploads')));
+app.use('/api/', express.static(path.join(__dirname, 'uploads'), {
+    setHeaders(response) {
+        response.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    },
+}));
 
 // API Routes
 app.use('/api/admin', require('./routes/adminRoute'));
