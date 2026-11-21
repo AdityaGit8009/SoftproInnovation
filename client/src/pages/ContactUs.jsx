@@ -1,3 +1,4 @@
+import { apiOrigin } from '../config/apiOrigin.js';
 import React, { useState, useEffect, useRef } from 'react'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
@@ -24,7 +25,7 @@ const handleSubmit = async (e) => {
   e.preventDefault()
   setLoading(true)
   try {
-    const res = await axios.post('http://localhost:5000/api/complaint', formData)
+    const res = await axios.post(`${apiOrigin}/api/complaint`, formData)
     if (res.data.msg === 'Message sent successfully') {
       setSuccess(true)
       setFormData({ name: '', email: '', subject: '', category: '', message: '' })
