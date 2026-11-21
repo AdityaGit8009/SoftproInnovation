@@ -6,7 +6,7 @@ const path = require('path');
 const helmet = require('helmet');
 const ratelimit = require('express-rate-limit');
 
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 // Validate required environment variables
 const requiredEnvVars = ['PORT', 'MONGO_URI', 'JWT_SECRET', 'RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET'];
@@ -40,7 +40,7 @@ app.use('/api/', apiLimiter);
 mongoDB();
 
 // Static folder for images
-app.use('/api/', express.static('./uploads'));
+app.use('/api/', express.static(path.join(__dirname, 'uploads')));
 
 // API Routes
 app.use('/api/admin', require('./routes/adminRoute'));

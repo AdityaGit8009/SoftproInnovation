@@ -2,10 +2,11 @@ const express = require('express')
 const Category = require('../models/Category')
 const router = express.Router()
 const multer = require('multer')
+const path = require('path')
 
 const storage= multer.diskStorage({
     destination:(req,file,cb)=>{
-        cb(null,"uploads/category")
+        cb(null, path.join(__dirname, '../uploads/category'))
     },
     filename:(req,file,cb)=>{
         cb(null,Date.now()+"_"+file.originalname)
