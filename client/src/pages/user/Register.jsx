@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -60,7 +61,7 @@ const Register = () => {
     setLoading(true)
     setError('')
     try {
-      await axios.post('http://localhost:5000/api/user/register', formData)
+      await axios.post(`${apiOrigin}/api/user/register`, formData)
       alert('Account created successfully! Please sign in.')
       navigate('/login')
     } catch (err) {

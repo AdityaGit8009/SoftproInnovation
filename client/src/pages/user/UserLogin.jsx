@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -54,7 +55,7 @@ const Login = () => {
     setLoading(true)
     setError('')
     try {
-      const res = await axios.post('http://localhost:5000/api/user/login', formData)
+      const res = await axios.post(`${apiOrigin}/api/user/login`, formData)
       if (res.data.msg === 'User Login Successfully') {
         localStorage.setItem('token', res.data.token)
         localStorage.setItem('role', res.data.role)

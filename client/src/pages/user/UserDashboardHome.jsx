@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
@@ -37,8 +38,8 @@ const UserDashboardHome = () => {
     const fetchAll = async () => {
       try {
         const [userRes, orderRes] = await Promise.all([
-          axios.get(`http://localhost:5000/api/user/${userId}`),
-          axios.get(`http://localhost:5000/api/order/user/${userId}`),
+          axios.get(`${apiOrigin}/api/user/${userId}`),
+          axios.get(`${apiOrigin}/api/order/user/${userId}`),
         ])
         setUser(userRes.data.data)
         setOrders(orderRes.data.data || [])

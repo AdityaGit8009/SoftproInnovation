@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../config/apiOrigin.js';
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 
@@ -40,7 +41,7 @@ const MyOrders = () => {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/order/user/${userId}`)
+        const res = await axios.get(`${apiOrigin}/api/order/user/${userId}`)
         setOrders(res.data.data || [])
       } catch (err) {
         console.error(err)
