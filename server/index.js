@@ -36,9 +36,6 @@ const apiLimiter = ratelimit({
 
 app.use('/api/', apiLimiter);
 
-// Connect to MongoDB
-mongoDB();
-
 // Static folder for images
 app.use('/api/', express.static(path.join(__dirname, 'uploads'), {
     setHeaders(response) {
@@ -77,9 +74,16 @@ app.use((req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server started successfully on port ${PORT}`);
-});
+mongoDB()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`Server started successfully on port ${PORT}`);
+        });
+    })
+    .catch((error) => {
+        console.error('Could not start the API:', error.message);
+        process.exit(1);
+    });
 
 // Graceful shutdown
 process.on('SIGINT', () => {
