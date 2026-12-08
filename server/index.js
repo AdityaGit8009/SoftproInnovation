@@ -9,7 +9,7 @@ const ratelimit = require('express-rate-limit');
 dotenv.config({ path: path.join(__dirname, '.env') });
 
 // Validate required environment variables
-const requiredEnvVars = ['PORT', 'MONGO_URI', 'JWT_SECRET', 'RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET'];
+const requiredEnvVars = ['MONGO_URI', 'JWT_SECRET', 'RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET'];
 requiredEnvVars.forEach(varName => {
     if (!process.env[varName]) {
         console.error(`Error: Environment variable ${varName} is not defined`);
